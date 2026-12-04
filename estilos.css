@@ -6,10 +6,12 @@ nav { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
 nav a { color: white; text-decoration: none; font-weight: bold; font-size: 15px; }
 .boton-carrito { background: #0284c7; color: white; border: none; padding: 10px 16px; border-radius: 6px; cursor: pointer; font-weight: bold; }
 .banner { width: 100%; height: 280px; object-fit: cover; display: block; }
-.inicio { background: linear-gradient(135deg, #0a2540 0%, #0e3a5d 40%, #0e6a8a 100%); color: white; text-align: center; padding: 90px 20px 100px; }
+.inicio { background: linear-gradient(135deg, #0a2540 0%, #0e3a5d 40%, #0e6a8a 100%); color: white; text-align: center; padding: 90px 20px 50px; }
 .inicio h2 { font-size: 42px; margin-bottom: 20px; }
 .inicio p { max-width: 620px; margin: 0 auto 28px; line-height: 1.7; font-size: 17px; }
 .boton { display: inline-block; background: #38bdf8; color: #0a2540; padding: 12px 22px; border: none; border-radius: 8px; cursor: pointer; text-decoration: none; font-weight: bold; }
+.navegacion { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 30px 20px 10px 20px; padding-top: 10px; }
+.navegacion a { white-space: nowrap; }
 .titulo { text-align: center; color: #075985; margin: 50px 0 20px; font-size: 28px; }
 .info { max-width: 800px; margin: 0 auto 40px; background: white; padding: 25px; border-radius: 12px; line-height: 1.7; font-family: Arial, sans-serif; }
 .contenedor { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; padding: 0 20px 40px; font-family: Arial, sans-serif; }
