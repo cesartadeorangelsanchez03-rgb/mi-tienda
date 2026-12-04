@@ -5,6 +5,7 @@ header h1 { color: #29b6f6; font-size: 28px; }
 nav { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
 nav a { color: white; text-decoration: none; font-weight: bold; font-size: 15px; }
 .boton-carrito { background: #0284c7; color: white; border: none; padding: 10px 16px; border-radius: 6px; cursor: pointer; font-weight: bold; }
+.banner { width: 100%; height: 280px; object-fit: cover; display: block; }
 .inicio { background: linear-gradient(135deg, #0a2540 0%, #0e3a5d 40%, #0e6a8a 100%); color: white; text-align: center; padding: 90px 20px 100px; }
 .inicio h2 { font-size: 42px; margin-bottom: 20px; }
 .inicio p { max-width: 620px; margin: 0 auto 28px; line-height: 1.7; font-size: 17px; }
@@ -35,4 +36,4 @@ form input, form select { padding: 12px; border: 1px solid #cbd5e1; border-radiu
 .confirmacion { text-align: center; }
 .contacto { background: #071a35; color: white; text-align: center; padding: 40px 20px; font-family: Arial, sans-serif; }
 footer { background: #041226; color: white; text-align: center; padding: 20px; font-family: Arial, sans-serif; }
-@media (max-width: 600px) { header { justify-content: center; padding: 20px; } .inicio h2 { font-size: 32px; } }
+@media (max-width: 600px) { header { justify-content: center; padding: 20px; } .inicio h2 { font-size: 32px; } .banner { height: 180px; } }
