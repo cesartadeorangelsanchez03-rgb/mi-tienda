@@ -1,0 +1,37 @@
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial; }
+body { background: #f1f5f9; color: #0f172a; }
+header { background: #075985; color: white; display: flex; justify-content: space-between; align-items: center; padding: 15px 20px; flex-wrap: wrap; }
+nav { display: flex; gap: 15px; align-items: center; flex-wrap: wrap; }
+nav a { color: white; text-decoration: none; font-weight: bold; }
+.boton-carrito { background: white; color: #075985; border: none; padding: 10px 15px; border-radius: 8px; cursor: pointer; font-weight: bold; }
+.inicio { background: #0284c7; color: white; text-align: center; padding: 60px 20px; }
+.inicio h2 { font-size: 38px; margin-bottom: 15px; }
+.inicio p { max-width: 600px; margin: 0 auto 20px; line-height: 1.6; }
+.boton { display: inline-block; background: #0284c7; color: white; padding: 12px 20px; border: none; border-radius: 8px; cursor: pointer; text-decoration: none; font-weight: bold; }
+.titulo { text-align: center; color: #075985; margin: 40px 0 20px; }
+.info { max-width: 800px; margin: 0 auto 40px; background: white; padding: 25px; border-radius: 12px; line-height: 1.7; }
+.contenedor { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; padding: 0 20px 40px; }
+.tarjeta { background: white; width: 280px; border-radius: 12px; overflow: hidden; text-align: center; padding-bottom: 20px; box-shadow: 0 3px 10px #00000020; }
+.tarjeta img { width: 100%; height: 170px; object-fit: cover; }
+.tarjeta h3 { margin: 15px 0 10px; }
+.tarjeta p { padding: 0 15px; line-height: 1.5; }
+.precio { color: #0284c7; font-size: 23px; font-weight: bold; margin: 15px 0; }
+.fondo-modal { display: none; position: fixed; z-index: 1000; inset: 0; background: rgba(0,0,0,0.7); justify-content: center; align-items: center; padding: 15px; }
+.fondo-modal.activo { display: flex; }
+.ventana { background: white; width: 100%; max-width: 500px; max-height: 90vh; overflow-y: auto; padding: 30px; border-radius: 15px; position: relative; }
+.ventana h2 { color: #075985; margin-bottom: 20px; }
+.cerrar { position: absolute; right: 18px; top: 15px; border: none; background: transparent; font-size: 22px; cursor: pointer; }
+.producto-carrito { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 15px 0; border-bottom: 1px solid #ddd; }
+.cantidad { display: flex; align-items: center; gap: 8px; }
+.cantidad button, .eliminar { border: none; border-radius: 5px; padding: 7px 10px; cursor: pointer; font-weight: bold; }
+.cantidad button { background: #dbeafe; color: #075985; }
+.eliminar { background: #fee2e2; color: #b91c1c; }
+.total { margin-top: 20px; color: #075985; text-align: right; }
+.comprar { width: 100%; margin-top: 20px; }
+form { display: flex; flex-direction: column; gap: 12px; margin-top: 20px; }
+form input, form select { padding: 12px; border: 1px solid #cbd5e1; border-radius: 7px; font-size: 15px; width: 100%; }
+.resumen { background: #e0f2fe; color: #075985; padding: 15px; border-radius: 8px; font-weight: bold; }
+.confirmacion { text-align: center; }
+.contacto { background: #071a35; color: white; text-align: center; padding: 40px 20px; }
+footer { background: #041226; color: white; text-align: center; padding: 20px; }
+@media (max-width: 600px) { header, nav { justify-content: center; } .inicio h2 { font-size: 30px; } }
