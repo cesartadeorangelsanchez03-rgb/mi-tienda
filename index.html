@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberSafe | Protección Digital</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+<header>
+    <h1>CyberSafe</h1>
+    <nav>
+        <a href="#inicio">Inicio</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#amenazas">Amenazas</a>
+        <a href="#contacto">Contacto</a>
+        <button class="boton-carrito" id="abrirCarrito">🛒 Carrito (<span id="contador">0</span>)</button>
+    </nav>
+</header>
+
+<section id="inicio" class="inicio">
+    <h2>Tu protección digital empieza aquí</h2>
+    <p>Protege tu información, tus cuentas y tus dispositivos de virus, estafas y ataques informáticos. Soluciones fáciles, rápidas y al alcance de todos.</p>
+    <a href="#servicios" class="boton">Ver servicios</a>
+</section>
+
+<h2 id="servicios" class="titulo">Nuestros servicios</h2>
+
+<div class="contenedor">
+    <div class="tarjeta">
+        <img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?w=600" alt="Antivirus">
+        <h3>Antivirus Total</h3>
+        <p>Eliminación de virus, protección en tiempo real y limpieza de tu equipo.</p>
+        <p class="precio">$349 MXN</p>
+        <button class="boton agregar" data-id="1" data-nombre="Antivirus Total" data-precio="349">Agregar al carrito</button>
+    </div>
+
+    <div class="tarjeta">
+        <img src="https://images.unsplash.com/photo-1510511459019-5dda7724fd2a?w=600" alt="Seguridad cuentas">
+        <h3>Seguridad de Cuentas</h3>
+        <p>Contraseñas seguras, verificación en dos pasos y recuperación de cuentas.</p>
+        <p class="precio">$249 MXN</p>
+        <button class="boton agregar" data-id="2" data-nombre="Seguridad de Cuentas" data-precio="249">Agregar al carrito</button>
+    </div>
+
+    <div class="tarjeta">
+        <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=600" alt="Protección familiar">
+        <h3>Protección Familiar</h3>
+        <p>Control parental, navegación segura y protección para todos tus dispositivos.</p>
+        <p class="precio">$499 MXN</p>
+        <button class="boton agregar" data-id="3" data-nombre="Protección Familiar" data-precio="499">Agregar al carrito</button>
+    </div>
+</div>
+
+<h2 id="amenazas" class="titulo">Amenazas informáticas que te protegemos</h2>
+<div class="info">
+    <p><strong>1. Virus y Malware:</strong> Programas que dañan tu equipo y roban información.</p>
+    <p><strong>2. Phishing:</strong> Mensajes falsos que se hacen pasar por bancos o empresas para robar tus contraseñas.</p>
+    <p><strong>3. Ransomware:</strong> Bloquea tus archivos y pide dinero para liberarlos.</p>
+    <p><strong>4. Robo de identidad:</strong> Usan tus datos para crear cuentas falsas o hacer fraudes.</p>
+</div>
+
+<section id="contacto" class="contacto">
+    <h2>Contacto</h2>
+    <p>Instituto Tecnológico de Tlanepantla - Grupo: T-11</p>
+    <p>Cesar Tadeo Rangel Sanchez</p>
+    <p>WhatsApp: 55-0000-0000 | Correo: cybersafe@ejemplo.com</p>
+</section>
+
+<footer>
+    <p>CyberSafe © 2026 - Proyecto Escolar</p>
+</footer>
+
+<div id="fondoCarrito" class="fondo-modal">
+    <div class="ventana">
+        <button class="cerrar" id="cerrarCarrito">X</button>
+        <h2>Tu carrito</h2>
+        <div id="listaCarrito"><p>Tu carrito está vacío.</p></div>
+        <h3 class="total">Total: $<span id="total">0</span> MXN</h3>
+        <button class="boton comprar" id="irCompra">Comprar ahora</button>
+    </div>
+</div>
+
+<div id="fondoCompra" class="fondo-modal">
+    <div class="ventana">
+        <button class="cerrar" id="cerrarCompra">X</button>
+        <h2>Finalizar compra</h2>
+        <p class="resumen">Total a pagar: $<span id="totalCompra">0</span> MXN</p>
+        <form id="formCompra">
+            <input type="text" id="nombre" placeholder="Tu nombre completo" required>
+            <input type="email" id="correo" placeholder="Tu correo" required>
+            <select required><option value="">Método de pago</option><option>Tarjeta</option><option>Transferencia</option><option>Efectivo</option></select>
+            <button type="submit" class="boton">Confirmar pedido</button>
+        </form>
+    </div>
+</div>
+
+<div id="fondoConfirmacion" class="fondo-modal">
+    <div class="ventana confirmacion">
+        <h2>¡Pedido confirmado!</h2>
+        <p id="mensajeConfirmacion"></p>
+        <button class="boton" id="terminar">Terminar</button>
+    </div>
+</div>
+
+<script src="carrito.js"></script>
+</body>
+</html>
