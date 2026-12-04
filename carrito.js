@@ -1,72 +1,62 @@
 let carrito = [];
-const contador = document.getElementById("contador");
-const listaCarrito = document.getElementById("listaCarrito");
-const total = document.getElementById("total");
-const fondoCarrito = document.getElementById("fondoCarrito");
-const fondoCompra = document.getElementById("fondoCompra");
-const fondoConfirmacion = document.getElementById("fondoConfirmacion");
-
-document.querySelectorAll(".agregar").forEach(boton => {
-  boton.addEventListener("click", () => {
-    const id = boton.dataset.id;
-    const nombre = boton.dataset.nombre;
-    const precio = Number(boton.dataset.precio);
-    const existente = carrito.find(p => p.id === id);
-    if (existente) { existente.cantidad++; } else { carrito.push({id, nombre, precio, cantidad: 1}); }
-    actualizarCarrito();
-    boton.textContent = "¡Agregado!";
-    setTimeout(() => { boton.textContent = "Agregar al carrito"; }, 1000);
-  });
-});
-
-function actualizarCarrito() {
-  listaCarrito.innerHTML = "";
-  let suma = 0; let cantidadTotal = 0;
-  if (carrito.length === 0) { listaCarrito.innerHTML = "<p>Tu carrito está vacío.</p>"; }
-  carrito.forEach(producto => {
-    suma += producto.precio * producto.cantidad;
-    cantidadTotal += producto.cantidad;
-    const elemento = document.createElement("div");
-    elemento.className = "producto-carrito";
-    elemento.innerHTML = `<div><p><strong>${producto.nombre}</strong></p><p>$${producto.precio} MXN c/u</p></div><div class="cantidad"><button data-accion="menos" data-id="${producto.id}">−</button><span>${producto.cantidad}</span><button data-accion="mas" data-id="${producto.id}">+</button><button class="eliminar" data-accion="eliminar" data-id="${producto.id}">X</button></div>`;
-    listaCarrito.appendChild(elemento);
-  });
-  contador.textContent = cantidadTotal;
-  total.textContent = suma;
-  document.getElementById("totalCompra").textContent = suma;
+function agregarAlCarrito(nombre, precio) {
+  let encontrado = carrito.find(p => p.nombre === nombre);
+  if (encontrado) { encontrado.cantidad++; } else { carrito.push({ nombre: nombre, precio: precio, cantidad: 1 }); }
+  actualizarContador();
+  alert(nombre + " agregado al carrito ✅");
 }
-
-listaCarrito.addEventListener("click", evento => {
-  const boton = evento.target.closest("button");
-  if (!boton) return;
-  const id = boton.dataset.id; const accion = boton.dataset.accion;
-  const producto = carrito.find(p => p.id === id);
-  if (!producto) return;
-  if (accion === "mas") producto.cantidad++;
-  if (accion === "menos") { producto.cantidad--; if (producto.cantidad <= 0) carrito = carrito.filter(p => p.id !== id); }
-  if (accion === "eliminar") carrito = carrito.filter(p => p.id !== id);
-  actualizarCarrito();
-});
-
-document.getElementById("abrirCarrito").onclick = () => fondoCarrito.classList.add("activo");
-document.getElementById("cerrarCarrito").onclick = () => fondoCarrito.classList.remove("activo");
-document.getElementById("irCompra").onclick = () => {
-  if (carrito.length === 0) { alert("Primero agrega un producto al carrito."); return; }
-  fondoCarrito.classList.remove("activo");
-  fondoCompra.classList.add("activo");
-};
-document.getElementById("cerrarCompra").onclick = () => fondoCompra.classList.remove("activo");
-document.getElementById("formCompra").addEventListener("submit", evento => {
-  evento.preventDefault();
-  const nombre = document.getElementById("nombre").value;
-  const correo = document.getElementById("correo").value;
-  document.getElementById("mensajeConfirmacion").textContent = "Gracias, " + nombre + ". Tu pedido de $" + total.textContent + " MXN ha sido registrado como demostración. El correo es: " + correo + ".";
-  fondoCompra.classList.remove("activo");
-  fondoConfirmacion.classList.add("activo");
-  carrito = []; actualizarCarrito();
-  document.getElementById("formCompra").reset();
-});
-document.getElementById("terminar").onclick = () => fondoConfirmacion.classList.remove("activo");
-[fondoCarrito, fondoCompra, fondoConfirmacion].forEach(fondo => {
-  fondo.addEventListener("click", evento => { if (evento.target === fondo) fondo.classList.remove("activo"); });
-});
+function actualizarContador() {
+  let total = 0;
+  carrito.forEach(p => total += p.cantidad);
+  document.getElementById("contador").textContent = total;
+}
+function abrirCarrito() {
+  document.getElementById("vistaCarrito").style.display = "block";
+  document.getElementById("vistaFormulario").style.display = "none";
+  document.getElementById("vistaConfirmacion").style.display = "none";
+  mostrarCarrito();
+  document.getElementById("carritoModal").classList.add("activo");
+}
+function cerrarCarrito() { document.getElementById("carritoModal").classList.remove("activo"); }
+function mostrarCarrito() {
+  let lista = document.getElementById("listaCarrito");
+  let total = 0;
+  if (carrito.length === 0) { lista.innerHTML = "<p>Tu carrito está vacío</p>"; }
+  else {
+    lista.innerHTML = "";
+    carrito.forEach((p, i) => {
+      total += p.precio * p.cantidad;
+      lista.innerHTML += `<div class="producto-carrito"><div><b>${p.nombre}</b><br>$${p.precio} MXN</div><div class="cantidad"><button onclick="cambiarCantidad(${i}, -1)">-</button><span>${p.cantidad}</span><button onclick="cambiarCantidad(${i}, 1)">+</button><button class="eliminar" onclick="eliminarProducto(${i})">🗑️</button></div></div>`;
+    });
+  }
+  document.getElementById("totalCarrito").textContent = "Total: $" + total + " MXN";
+}
+function cambiarCantidad(i, cambio) {
+  carrito[i].cantidad += cambio;
+  if (carrito[i].cantidad <= 0) { carrito.splice(i, 1); }
+  actualizarContador(); mostrarCarrito();
+}
+function eliminarProducto(i) { carrito.splice(i, 1); actualizarContador(); mostrarCarrito(); }
+function mostrarFormulario() {
+  if (carrito.length === 0) { alert("Tu carrito está vacío"); return; }
+  let total = 0;
+  carrito.forEach(p => total += p.precio * p.cantidad);
+  document.getElementById("resumenCompra").textContent = "Total a pagar: $" + total + " MXN - " + carrito.length + " producto(s)";
+  document.getElementById("vistaCarrito").style.display = "none";
+  document.getElementById("vistaFormulario").style.display = "block";
+}
+function volverCarrito() {
+  document.getElementById("vistaFormulario").style.display = "none";
+  document.getElementById("vistaCarrito").style.display = "block";
+}
+function finalizarCompra(e) {
+  e.preventDefault();
+  let nombre = document.getElementById("nombre").value;
+  let pago = document.getElementById("pago").value;
+  let total = 0;
+  carrito.forEach(p => total += p.precio * p.cantidad);
+  document.getElementById("mensajeConfirmacion").innerHTML = "Gracias <b>" + nombre + "</b><br>Tu compra de <b>$" + total + " MXN</b> con <b>" + pago + "</b> fue exitosa.<br>Te enviamos los detalles a tu correo.";
+  document.getElementById("vistaFormulario").style.display = "none";
+  document.getElementById("vistaConfirmacion").style.display = "block";
+  carrito = []; actualizarContador();
+}
